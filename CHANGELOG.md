@@ -5,7 +5,6 @@
 
 ### Features
 
-* flag prompt injection in fetched page text ([fff8067](https://github.com/rambaarde/ai-internet-search/commit/fff806714293cf21ac821610d0b12b7ea90cf96b))
 * flag prompt injection in fetched page text ([ffc5bde](https://github.com/rambaarde/ai-internet-search/commit/ffc5bdec026efcb213554b71aab03e15566b6a12))
 
 ## [0.13.0](https://github.com/rambaarde/ai-internet-search/compare/ai-internet-search-v0.12.0...ai-internet-search-v0.13.0) (2026-11-18)
