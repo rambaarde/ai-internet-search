@@ -24,6 +24,7 @@ const { findBrowser, cdpProblem } = require('../lib/render');
 const { configured: configuredWebSearch, youcomEnabled } = require('../lib/providers/websearch');
 const { triage, gradeSource } = require('../lib/sources');
 const { readSources } = require('../lib/extract');
+const { BOUNDARY, quote, warnings } = require('../lib/untrusted');
 const { findConflicts, grade, gaps } = require('../lib/assess');
 const { decideQuery, decideResearch } = require('../lib/decisions');
 const { renderReport } = require('../lib/report');
@@ -257,10 +258,16 @@ async function main() {
 
   const claimRows = [];
   for (const s of opened) {
-    for (const c of s.claims) claimRows.push({ tier: s.tier, host: s.host, claim: c.text });
+    for (const c of s.claims) claimRows.push({ tier: s.tier, host: s.host, claim: quote(c) });
   }
+  lines.push(BOUNDARY);
   lines.push(toon('claims', ['tier', 'host', 'claim'], claimRows));
   lines.push('');
+
+  // A page that addresses the agent reading it is named even when none of
+  // its injected text was quoted: its other claims deserve the same doubt.
+  const injected = warnings(opened);
+  if (injected.length) lines.push(`injection_warnings[${injected.length}]:`, ...injected, '');
 
   // Localised, never averaged. Models are documented to detect conflict but
   // fail to place it, so it is placed for them.
@@ -268,8 +275,8 @@ async function main() {
     lines.push(`conflicts[${conflicts.length}]:`);
     for (const c of conflicts) {
       lines.push(`  ${c.kind}`);
-      lines.push(`    tier ${c.a.tier}  ${c.a.host}: ${c.a.text}`);
-      lines.push(`    tier ${c.b.tier}  ${c.b.host}: ${c.b.text}`);
+      lines.push(`    tier ${c.a.tier}  ${c.a.host}: ${quote(c.a)}`);
+      lines.push(`    tier ${c.b.tier}  ${c.b.host}: ${quote(c.b)}`);
       lines.push(`    prefer: ${c.prefer ? `${c.prefer.host} (tier ${c.prefer.tier}, more authoritative)` : 'neither — same tier, both stand'}`);
     }
     lines.push('');

@@ -387,6 +387,20 @@ The CLI follows [AXI](https://axi.md/) conventions:
 - no interactive prompts;
 - `help[]` hints for the next useful action.
 
+### Untrusted page text
+
+Claims are quoted web text, and the agent that reads the output sees them.
+Every result therefore opens its claims with an `untrusted:` line that marks
+them as data. Each fetched page is scanned in memory (nothing is saved or run)
+for text aimed at an AI agent: instruction overrides ("ignore previous
+instructions"), role changes, "do not tell the user", `curl | sh` and similar
+commands, long encoded payloads, and hidden Unicode (bidi overrides, tag
+characters). Invisible characters are stripped from quotes. A matching claim
+is prefixed `[flagged]`, and a matching page is listed under
+`injection_warnings[]` (and as a CAUTION in `--report`). The claim stays in
+the output, because an article about prompt injection quotes injections. The
+scan knows patterns, not intent: a reworded injection passes.
+
 ## Limitations
 
 - It is a retrieval and evidence tool, not a generative chat model.
