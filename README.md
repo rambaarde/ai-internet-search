@@ -292,6 +292,21 @@ One research call can use two queries when the tool widens the search. After
 the cap, `youcom` shows under `unreachable:` and the other providers still
 answer. Set `YOUCOM=0` to turn it off.
 
+### sharp-search (opt-in)
+
+[sharp-search](https://github.com/Belluxx/sharp-search) adds SearXNG
+meta-search (several engines merged) and a fetch that passes bot checks with
+no browser. Start its container in HTTP mode and point the tool at it:
+
+```sh
+docker run -d --rm -p 127.0.0.1:8080:8080 ghcr.io/belluxx/sharp-search-mcp --http
+export SHARP_SEARCH_URL=http://127.0.0.1:8080/mcp
+```
+
+With the variable set, `sharp-search` runs as one more search provider, and a
+page that answers 403 is retried through its fetch before the tool gives up.
+Unset, nothing changes. A dead container shows under `unreachable:`.
+
 ### Recent news
 
 A question with a news cue (a year such as `2026`, or words such as `latest`,
