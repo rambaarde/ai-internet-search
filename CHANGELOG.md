@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.15.0](https://github.com/rambaarde/ai-internet-search/compare/ai-internet-search-v0.14.0...ai-internet-search-v0.15.0) (2026-12-03)
+
+
+### Features
+
+* opt-in sharp-search provider and 403 fetch fallback ([84da40a](https://github.com/rambaarde/ai-internet-search/commit/84da40a97547c98d7bd0ab64670883f7abcb0d68))
+* **search:** opt-in sharp-search provider and 403 fetch fallback ([3b24136](https://github.com/rambaarde/ai-internet-search/commit/3b24136bb47092e6c87ce4f71d2f877b3cfde686))
+
 ## [0.14.0](https://github.com/rambaarde/ai-internet-search/compare/ai-internet-search-v0.13.0...ai-internet-search-v0.14.0) (2026-11-28)
 
 
