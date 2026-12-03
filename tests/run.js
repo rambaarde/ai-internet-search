@@ -343,6 +343,14 @@ is(kindsFor('state of the art rate limiting').includes('news'), false, '"state o
   const { youcomEnabled } = require('../lib/providers/websearch');
   is(youcomEnabled({}), true, 'You.com runs by default, with no key');
   is(['0', 'false', 'OFF'].every((v) => !youcomEnabled({ YOUCOM: v })), true, 'YOUCOM=0/false/off turns You.com off');
+  // sharp-search is opt-in and parses the numbered blocks of its search tool.
+  const { sharpUrl, parseResults } = require('../lib/providers/sharp');
+  is(sharpUrl({}), '', 'sharp-search is off without SHARP_SEARCH_URL');
+  is(
+    parseResults('Answer line\n\n1. Title A\n   https://a.test/x\n   snippet\n\n2. Title B\n   https://b.test/y'),
+    [{ url: 'https://a.test/x', title: 'Title A', via: 'sharp-search' }, { url: 'https://b.test/y', title: 'Title B', via: 'sharp-search' }],
+    'sharp-search results parse, skipping unnumbered answer blocks',
+  );
 }
 
 // --- issue trackers and practitioner Q&A --------------------------------------
